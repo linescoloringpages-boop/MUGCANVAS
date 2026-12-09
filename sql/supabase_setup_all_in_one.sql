@@ -140,7 +140,7 @@ grant select, insert, update, delete on public.orders to authenticated;
 --      (the links are long random addresses that only appear in your order emails and Orders tab)
 --    * only JPG / PNG files, at most 20 MB each
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('designs', 'designs', true, 20971520, array['image/jpeg', 'image/png'])
+values ('designs', 'designs', true, 26214400, array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'])
 on conflict (id) do update
   set public = excluded.public,
       file_size_limit = excluded.file_size_limit,
@@ -159,7 +159,7 @@ create policy "designs: anyone can upload"
   to anon, authenticated
   with check (
     bucket_id = 'designs'
-    and name ~ '^orders/ORD-[A-Z0-9]{6,40}/[a-f0-9]{32}-(print|preview)-[0-9]{1,3}\.(jpg|png)$'
+    and name ~ '^orders/ORD-[A-Z0-9]{6,40}/[a-f0-9]{32}-(print|preview|original)-[0-9]{1,3}\.(jpg|png|webp|gif|heic|heif)$'
   );
 
 -- Only you (the admin) can list and delete the files.
